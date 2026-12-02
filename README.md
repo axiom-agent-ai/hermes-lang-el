@@ -7,17 +7,33 @@ settings page, palette entry and status-bar label.
 
 ## What it covers
 
-- **5,063 of 5,065 desktop strings** — the full English desktop catalog except
-  two array-valued keys (`composer.newSessionPlaceholders`,
-  `composer.followUpPlaceholders`), which the YAML pack format cannot express
-  and which fall back to English. Everything else — settings, composer,
-  sidebar, command center, skills, messaging, profiles, cron, onboarding,
-  boot, updates, and every dialog and toast — is Greek.
+- **5,703 of 5,715 desktop strings** — the English desktop catalog of Hermes
+  v0.23.5 except 12 deliberately omitted keys that fall back to English
+  (listed below). Everything else — settings, composer, sidebar, command
+  center, skills, messaging, profiles, cron, onboarding, boot, updates, and
+  every dialog and toast — is Greek.
 - **102 core CLI strings** — the most visible slash-command descriptions
   (`/new`, `/help`, `/cron`, `/skills`, `/plugins`, …) and approval summaries.
 
 Anything the pack leaves out falls back to English per key, never to a broken
 UI. The TUI and the remaining ~3,300 core CLI strings are not covered yet.
+
+## Deliberately omitted keys (fall back to English)
+
+A pack string is static text, so a key that cannot be written correctly in one
+form is left out instead of shipping a broken sentence:
+
+- Array-valued or object-returning keys the YAML format cannot express:
+  `composer.followUpPlaceholders`, `composer.newSessionPlaceholders`,
+  `settings.backup.keeps`, `settings.backup.replaces`, `intro.custom`,
+  `sidebar.projects.branchOff`.
+- Strings whose English text changes shape when an optional value is empty
+  (a dangling colon or an empty commit hash would result):
+  `cron.control.lastCancelled`, `promptNotices.desktopCommands.restored`,
+  `settings.plugins.installModal.partialInstall`,
+  `settings.plugins.installModal.reviewedPin`,
+  `settings.plugins.installModal.sourceMoved`,
+  `shell.statusbar.planUsageTitle`.
 
 ## Translation conventions
 
@@ -36,6 +52,7 @@ UI. The TUI and the remaining ~3,300 core CLI strings are not covered yet.
 ```bash
 hermes plugins install axiom-agent-ai/hermes-lang-el
 hermes plugins enable hermes-lang-el
+hermes config set display.language el
 ```
 
 Then in the Desktop app: **Settings → Appearance → Language → Ελληνικά**.
