@@ -7,18 +7,15 @@ settings page, palette entry and status-bar label.
 
 ## What it covers
 
-- **5,703 of 5,715 desktop strings** — the English desktop catalog of Hermes
-  v0.23.5 except 12 deliberately omitted keys that fall back to English
-  (listed below). Everything else — settings, composer, sidebar, command
-  center, skills, messaging, profiles, cron, onboarding, boot, updates, and
-  every dialog and toast — is Greek.
-- **102 core CLI strings** — the most visible slash-command descriptions
-  (`/new`, `/help`, `/cron`, `/skills`, `/plugins`, …) and approval summaries.
+- **Desktop** — 7,456 of 7,480 keys of the Hermes v1.0.3 catalog (settings, composer, sidebar, redesigned shell, skills, messaging, profiles, cron, onboarding, updates, dialogs and toasts).
+- **TUI** — 1,465 of 1,465 keys (`locales/el.tui.yaml`).
+- **Core CLI / gateway** — 3,577 of 3,586 keys: slash descriptions, CLI, gateway replies, platform text and tips.
 
-Anything the pack leaves out falls back to English per key, never to a broken
-UI. The TUI and the remaining ~3,300 core CLI strings are not covered yet.
+Anything the pack leaves out falls back to English per key, never to a broken UI.
 
 ## Deliberately omitted keys (fall back to English)
+
+Some keys are left out because they cannot be written correctly as one static string: array-valued entries, the `approval.*inputs` keyword lists (they must match typed input), and strings whose English text branches on a count, a flag or an empty value (e.g. `freePlanLimit.body`, `notifications.voice.subscriptionRefused`, `redesign.agentOverview.bulkDone`). The earlier list for v0.23.5:
 
 A pack string is static text, so a key that cannot be written correctly in one
 form is left out instead of shipping a broken sentence:
